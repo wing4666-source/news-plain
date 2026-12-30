@@ -1343,3 +1343,41 @@ ruby rt {
   font-weight: 600;
   line-height: 1.9;
 }
+
+/* ---------- こども向け表示（V3） ---------- */
+.icon-btn.kids-btn {
+  width: auto;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: .68rem;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.kids-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 0 2px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: .76rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.kids-back {
+  flex-shrink: 0;
+  border: 1.5px solid var(--accent);
+  background: var(--card);
+  color: var(--accent-ink);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: .7rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+@media (max-width: 360px) {
+  .icon-btn.kids-btn { padding: 0 7px; font-size: .62rem; }
+}

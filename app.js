@@ -61,7 +61,7 @@
   function defaultState() {
     return {
       read: {}, saved: {}, understood: {}, quiz: {}, days: [],
-      settings: { font: 1, theme: 'auto', furigana: true }
+      settings: { font: 1, theme: 'auto', furigana: true, kids: false }
     };
   }
   let state = defaultState();
@@ -70,7 +70,7 @@
     if (raw) {
       const s = JSON.parse(raw);
       state = Object.assign(defaultState(), s);
-      state.settings = Object.assign({ font: 1, theme: 'auto', furigana: true }, s.settings || {});
+      state.settings = Object.assign({ font: 1, theme: 'auto', furigana: true, kids: false }, s.settings || {});
       state.read = s.read || {};
       state.saved = s.saved || {};
       state.understood = s.understood || {};
@@ -111,6 +111,7 @@
     const root = document.documentElement;
     root.dataset.theme = resolveTheme();
     root.dataset.furigana = state.settings.furigana ? 'on' : 'off';
+    root.dataset.kids = state.settings.kids ? 'on' : 'off';
     root.style.setProperty('--fs', String(FONT_SCALES[state.settings.font] || 1));
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', resolveTheme() === 'dark' ? '#10141F' : '#FBF7EF');
@@ -118,6 +119,11 @@
     if (fb) {
       fb.classList.toggle('is-on', !!state.settings.furigana);
       fb.setAttribute('aria-pressed', state.settings.furigana ? 'true' : 'false');
+    }
+    const kb = document.getElementById('kidsBtn');
+    if (kb) {
+      kb.classList.toggle('is-on', !!state.settings.kids);
+      kb.setAttribute('aria-pressed', state.settings.kids ? 'true' : 'false');
     }
     const th = document.getElementById('themeBtn');
     if (th) th.textContent = resolveTheme() === 'dark' ? '☀' : '◐';
@@ -211,34 +217,42 @@
     const c = CAT_COLOR[cat] || '#5B6478';
     return '<span class="chip" style="--cat:' + c + '">' + escapeHtml(cat) + '</span>';
   }
+  /* こども向け表示のときは kids 版の文章に差し替えたオブジェクトを返す */
+  function viewOf(x) {
+    if (!x || !state.settings.kids || !x.kids) return x;
+    return Object.assign({}, x, x.kids);
+  }
   function newBadge(a) { return isNew(a) ? '<span class="badge-new">NEW</span>' : ''; }
   function readBadge(a) { return state.read[a.id] ? '<span class="badge-read">既読</span>' : ''; }
   function savedFlag(a) { return state.saved[a.id] ? '<span class="saved-flag">あとで読む</span>' : ''; }
 
   function pickCard(a, i) {
+    const v = viewOf(a);
     return '<a class="pick-card" href="#/article/' + encodeURIComponent(a.id) + '" style="--cat:' + (CAT_COLOR[a.category] || '#5B6478') + '">' +
       '<div class="pick-top"><span class="pick-num">' + pad2(i + 1) + '</span>' + chip(a.category) +
       '<span class="pick-date">' + fmtJP(a.date) + '</span>' + newBadge(a) + '</div>' +
-      '<h3 class="pick-title">' + ruby(a.title) + '</h3>' +
-      '<p class="pick-line">' + ruby(a.oneLine) + '</p>' +
+      '<h3 class="pick-title">' + ruby(v.title) + '</h3>' +
+      '<p class="pick-line">' + ruby(v.oneLine) + '</p>' +
       '<div class="pick-foot"><span>' + a.readMin + '分で読める</span><span class="sep">・</span><span>' + (state.read[a.id] ? '読了' : '未読') + '</span>' + savedFlag(a) + '</div>' +
       '</a>';
   }
 
   function articleCard(a) {
+    const v = viewOf(a);
     return '<a class="acard" href="#/article/' + encodeURIComponent(a.id) + '" style="--cat:' + (CAT_COLOR[a.category] || '#5B6478') + '">' +
       '<div class="acard-top">' + chip(a.category) + '<span class="acard-date">' + fmtJP(a.date) + '</span>' + newBadge(a) + readBadge(a) + '</div>' +
-      '<h3 class="acard-title">' + ruby(a.title) + '</h3>' +
-      '<p class="acard-line">' + ruby(a.oneLine) + '</p>' +
+      '<h3 class="acard-title">' + ruby(v.title) + '</h3>' +
+      '<p class="acard-line">' + ruby(v.oneLine) + '</p>' +
       '<div class="acard-foot"><span>' + a.readMin + '分</span>' + savedFlag(a) + '<span class="acard-go">読む →</span></div>' +
       '</a>';
   }
 
   function archiveRow(a) {
+    const v = viewOf(a);
     return '<a class="arow" href="#/article/' + encodeURIComponent(a.id) + '">' +
       '<span class="arow-date">' + fmtJP(a.date) + '</span>' +
       '<span class="arow-dot" style="background:' + (CAT_COLOR[a.category] || '#5B6478') + '"></span>' +
-      '<span class="arow-title">' + ruby(a.title) + '</span>' +
+      '<span class="arow-title">' + ruby(v.title) + '</span>' +
       (state.read[a.id] ? '<span class="arow-read">既読</span>' : '') +
       '</a>';
   }
@@ -254,8 +268,8 @@
     let html = '';
     html += '<section class="hero">' +
       '<div class="hero-date">' + escapeHtml(META.edition || '') + ' ・ 更新 ' + fmtUpdated(META.updatedAt) + '</div>' +
-      '<h1 class="hero-title">今日のニュースを、<br><em>3分</em>でやさしく。</h1>' +
-      '<p class="hero-lead">小学生でも読める言葉で、やさしく解説。むずかしい漢字にはふりがな、言葉はタップで説明。</p>' +
+      '<h1 class="hero-title">今日のニュースを、<br><em>3分</em>でわかりやすく。</h1>' +
+      '<p class="hero-lead">子どもから大人まで、むずかしいニュースをわかりやすく解説。むずかしい漢字にはふりがな、言葉はタップで説明。</p>' +
       '<div class="hero-chips"><span class="hero-chip">今日のピック ' + featured.length + '本</span><span class="hero-chip">全' + ARTICLES.length + '本</span><span class="hero-chip">基礎知識 ' + BASICS.length + 'テーマ</span></div>' +
       '</section>';
 
@@ -334,6 +348,7 @@
   function renderArticle(id) {
     const a = ARTICLE_MAP[id];
     if (!a) return renderNotFound();
+    const v = viewOf(a);
 
     if (!state.read[id]) {
       state.read[id] = { at: Date.now() };
@@ -353,10 +368,10 @@
     let html = '<article class="article" style="--cat:' + (CAT_COLOR[a.category] || '#5B6478') + '">';
     html += '<a class="back" href="#/find">← 記事一覧</a>';
     html += '<div class="crumbs">' + chip(a.category) + '<span class="crumb-date">' + fmtJP(a.date, true) + '</span>' + newBadge(a) + readBadge(a) + '</div>';
-    html += '<h1 class="art-title">' + ruby(a.title) + '</h1>';
+    html += '<h1 class="art-title">' + ruby(v.title) + '</h1>';
     html += '<div class="art-meta"><span>' + a.readMin + '分で読める</span><span class="sep">・</span><span>全' + ARTICLES.length + '本中 ' + (idx + 1) + '本目</span></div>';
 
-    html += '<section class="oneline"><div class="oneline-k">ひとことで言うと</div><p>' + ruby(a.oneLine) + '</p></section>';
+    html += '<section class="oneline"><div class="oneline-k">ひとことで言うと</div><p>' + ruby(v.oneLine) + '</p></section>';
 
     html += '<div class="art-actions">' +
       '<button type="button" class="act-btn' + (isSaved ? ' is-on' : '') + '" data-action="save" data-id="' + a.id + '" aria-pressed="' + (isSaved ? 'true' : 'false') + '">' + ICON.bookmark + '<span class="act-label">' + (isSaved ? '保存済み' : 'あとで読む') + '</span></button>';
@@ -366,19 +381,19 @@
     html += '</div>';
 
     html += '<section class="block"><h2 class="block-h">3行まとめ</h2><ol class="summary">' +
-      a.summary.map(function (s, i) {
+      v.summary.map(function (s, i) {
         return '<li><span class="s-num">' + (i + 1) + '</span><p>' + rich(s) + '</p></li>';
       }).join('') + '</ol></section>';
 
-    if (a.analogy) {
-      html += '<section class="analogy"><div class="analogy-k">たとえると…</div><p>' + rich(a.analogy) + '</p></section>';
+    if (v.analogy) {
+      html += '<section class="analogy"><div class="analogy-k">たとえると…</div><p>' + rich(v.analogy) + '</p></section>';
     }
     (a.diagrams || []).forEach(function (d) { html += Diagrams.render(d); });
 
-    html += '<section class="block"><h2 class="block-h">なぜ大事なの？</h2><p class="body-p">' + rich(a.why) + '</p></section>';
-    html += '<section class="block"><h2 class="block-h">私たちの生活にどう影響する？</h2><p class="body-p">' + rich(a.life) + '</p></section>';
+    html += '<section class="block"><h2 class="block-h">なぜ大事なの？</h2><p class="body-p">' + rich(v.why) + '</p></section>';
+    html += '<section class="block"><h2 class="block-h">私たちの生活にどう影響する？</h2><p class="body-p">' + rich(v.life) + '</p></section>';
 
-    html += '<section class="remember"><div class="remember-k">これだけ覚えればOK</div><p>' + rich(a.remember) + '</p></section>';
+    html += '<section class="remember"><div class="remember-k">これだけ覚えればOK</div><p>' + rich(v.remember) + '</p></section>';
 
     html += '<section class="block"><h2 class="block-h">わからない言葉</h2><div class="term-list">' +
       (a.terms || []).map(function (t) {
@@ -411,7 +426,7 @@
   }
 
   function shortTitle(a) {
-    const t = plain(a.title);
+    const t = plain(viewOf(a).title);
     return t.length > 22 ? t.slice(0, 22) + '…' : t;
   }
 
@@ -443,6 +458,7 @@
       const words = q.split(/\s+/).filter(Boolean);
       list = list.filter(function (a) {
         const hay = [plain(a.title), a.oneLine, a.summary.join(' '), a.analogy || '', a.why, a.life, a.remember, a.category, (a.tags || []).join(' '),
+          (a.kids ? [a.kids.title, a.kids.oneLine, (a.kids.summary || []).join(' '), a.kids.analogy || '', a.kids.why || '', a.kids.life || '', a.kids.remember || ''].join(' ') : ''),
           (a.terms || []).map(function (t) { return t.term + ' ' + (t.desc || ''); }).join(' ')].join(' ').toLowerCase();
         return words.every(function (w) { return hay.indexOf(w) !== -1; });
       });
@@ -512,10 +528,11 @@
   function renderBasicsList() {
     let html = '<div class="page-head"><h1>社会人の基礎知識</h1><p>ニュースを読む前に知っておきたい仕組みを、1テーマ1図解でやさしく。</p></div>';
     html += '<div class="basics-grid">' + BASICS.map(function (b, i) {
+      const v = viewOf(b);
       return '<a class="bcard" href="#/basics/' + encodeURIComponent(b.id) + '">' +
         '<span class="bcard-num">' + pad2(i + 1) + '</span>' +
         '<h3>' + ruby(b.title) + '</h3>' +
-        '<p>' + ruby(b.oneLine) + '</p>' +
+        '<p>' + ruby(v.oneLine) + '</p>' +
         '<span class="bcard-go">図解でわかる →</span></a>';
     }).join('') + '</div>';
     return html;
@@ -524,16 +541,17 @@
   function renderBasicsDetail(id) {
     const b = BASIC_MAP[id];
     if (!b) return renderNotFound();
+    const v = viewOf(b);
     let html = '<article class="article basics-article">';
     html += '<a class="back" href="#/basics">← 基礎知識にもどる</a>';
     html += '<div class="crumbs"><span class="basics-crumb">社会人の基礎知識</span></div>';
     html += '<h1 class="art-title">' + ruby(b.title) + '</h1>';
     if (b.kana) html += '<div class="basics-kana">' + escapeHtml(b.kana) + '</div>';
-    html += '<section class="oneline"><div class="oneline-k">ひとことで言うと</div><p>' + rich(b.oneLine) + '</p></section>';
-    if (b.analogy) html += '<section class="analogy"><div class="analogy-k">たとえると…</div><p>' + rich(b.analogy) + '</p></section>';
+    html += '<section class="oneline"><div class="oneline-k">ひとことで言うと</div><p>' + rich(v.oneLine) + '</p></section>';
+    if (v.analogy) html += '<section class="analogy"><div class="analogy-k">たとえると…</div><p>' + rich(v.analogy) + '</p></section>';
     html += Diagrams.render(b.diagram);
     html += '<section class="block"><h2 class="block-h">やさしく解説</h2>' +
-      b.body.map(function (p) { return '<p class="body-p">' + rich(p) + '</p>'; }).join('') + '</section>';
+      v.body.map(function (p) { return '<p class="body-p">' + rich(p) + '</p>'; }).join('') + '</section>';
     if (b.terms && b.terms.length) {
       html += '<section class="block"><h2 class="block-h">おぼえておきたい言葉</h2><div class="term-list">' +
         b.terms.map(function (t) {
@@ -617,6 +635,8 @@
       }).join('') + '</div></div>' +
       '<div class="setting-row"><div><div class="set-t">ふりがな</div><div class="set-s">漢字の上に読みがなを表示</div></div>' +
       '<button type="button" class="switch' + (state.settings.furigana ? ' is-on' : '') + '" data-action="toggle-furigana" role="switch" aria-checked="' + (state.settings.furigana ? 'true' : 'false') + '" aria-label="ふりがな"><span></span></button></div>' +
+      '<div class="setting-row"><div><div class="set-t">こども向け表示</div><div class="set-s">' + (state.settings.kids ? 'こども向け（小学生にもわかる言葉）で表示中' : '通常の文章（全世代にわかりやすい言葉）で表示中') + '</div></div>' +
+      '<button type="button" class="switch' + (state.settings.kids ? ' is-on' : '') + '" data-action="toggle-kids" role="switch" aria-checked="' + (state.settings.kids ? 'true' : 'false') + '" aria-label="こども向け表示"><span></span></button></div>' +
       '<div class="setting-row"><div><div class="set-t">音声読み上げ</div><div class="set-s">' + (ttsOk ? 'この端末で使えます。記事ページの「音声で聞く」から。' : 'この端末は音声読み上げに対応していません。') + '</div></div></div>' +
       '</section>';
 
@@ -688,6 +708,10 @@
     } else {
       html = renderNotFound();
     }
+    if (state.settings.kids) {
+      html = '<div class="kids-banner" role="status"><span>こども向け表示中（小学生にもわかる言葉）</span>' +
+        '<button type="button" class="kids-back" data-action="toggle-kids">通常の文章に戻す</button></div>' + html;
+    }
     view.innerHTML = html;
     setActiveTab(tab);
     applySettings();
@@ -700,7 +724,7 @@
     const base = 'やさしいニュース';
     if (p.path.indexOf('/article/') === 0) {
       const a = ARTICLE_MAP[decodeURIComponent(p.path.slice('/article/'.length))];
-      return a ? plain(a.title) + ' | ' + base : base;
+      return a ? plain(viewOf(a).title) + ' | ' + base : base;
     }
     if (p.path === '/find') return 'さがす | ' + base;
     if (p.path === '/basics') return '社会人の基礎知識 | ' + base;
@@ -798,13 +822,14 @@
       resetTtsUi();
       return;
     }
+    const v = viewOf(a);
     const text = [
-      plain(a.title), plain(a.oneLine), '3行まとめ。',
-      a.summary.map(plain).join(' '),
-      a.analogy ? ('たとえると。' + plain(a.analogy)) : '',
-      'なぜ大事なの。', plain(a.why),
-      '私たちの生活にどう影響するの。', plain(a.life),
-      'これだけ覚えればOK。', plain(a.remember)
+      plain(v.title), plain(v.oneLine), '3行まとめ。',
+      v.summary.map(plain).join(' '),
+      v.analogy ? ('たとえると。' + plain(v.analogy)) : '',
+      'なぜ大事なの。', plain(v.why),
+      '私たちの生活にどう影響するの。', plain(v.life),
+      'これだけ覚えればOK。', plain(v.remember)
     ].join(' ');
     try {
       const u = new SpeechSynthesisUtterance(text);
@@ -945,6 +970,14 @@
       saveState();
       applySettings();
       toast(state.settings.furigana ? 'ふりがなを表示します' : 'ふりがなを消しました');
+      rerenderKeepScroll();
+      return;
+    }
+    if (action === 'toggle-kids') {
+      state.settings.kids = !state.settings.kids;
+      saveState();
+      applySettings();
+      toast(state.settings.kids ? 'こども向け表示にしました' : '通常の文章にもどしました');
       rerenderKeepScroll();
       return;
     }
