@@ -124,12 +124,57 @@
   }
 
   /* ---------------- テキスト処理（ふりがな・用語） ---------------- */
+  /* 自動ふりがな辞書（furigana_dict.js）。長い言葉から順に探す。 */
+  const FDICT = window.FURIGANA_DICT || {};
+  const FDICT_BY_FIRST = {};
+  Object.keys(FDICT).forEach(function (w) {
+    const k = w.charAt(0);
+    (FDICT_BY_FIRST[k] = FDICT_BY_FIRST[k] || []).push([w, FDICT[w]]);
+  });
+  Object.keys(FDICT_BY_FIRST).forEach(function (k) {
+    FDICT_BY_FIRST[k].sort(function (a, b) { return b[0].length - a[0].length; });
+  });
+  const isKanjiCh = function (ch) { return /[\u4e00-\u9fff々]/.test(ch); };
+  /* 「値上げ／ねあげ」→ 頭のかな・漢字の部分・送りがな に分ける */
+  function splitOkuri(word, rt) {
+    let w = word, r = rt, tail = '', head = '';
+    while (w.length > 1 && r.length > 1) {
+      const wc = w.charAt(w.length - 1), rc = r.charAt(r.length - 1);
+      if (wc === rc && /[\u3040-\u309f]/.test(wc)) { tail = wc + tail; w = w.slice(0, -1); r = r.slice(0, -1); } else break;
+    }
+    while (w.length > 1 && r.length > 1) {
+      const wc = w.charAt(0), rc = r.charAt(0);
+      if (wc === rc && /[\u3040-\u309f]/.test(wc)) { head += wc; w = w.slice(1); r = r.slice(1); } else break;
+    }
+    return { head: head, core: w, rt: r, tail: tail };
+  }
+  function rubyTag(word, rt) {
+    const p = splitOkuri(word, rt);
+    return escapeHtml(p.head) + '<ruby>' + escapeHtml(p.core) + '<rt>' + escapeHtml(p.rt) + '</rt></ruby>' + escapeHtml(p.tail);
+  }
   function ruby(str) {
-    let s = escapeHtml(String(str == null ? '' : str));
-    if (!state.settings.furigana) return s.replace(/《[^》]*》/g, '');
-    return s.replace(/([\u4e00-\u9fff々]{1,10})《([^》]+)》/g, function (m, base, rt) {
-      return '<ruby>' + base + '<rt>' + rt + '</rt></ruby>';
-    });
+    const raw = String(str == null ? '' : str);
+    if (!state.settings.furigana) return escapeHtml(raw).replace(/《[^》]*》/g, '');
+    let out = '';
+    let i = 0;
+    while (i < raw.length) {
+      /* データに 漢字《かな》 と書いてあれば、それを優先する */
+      if (isKanjiCh(raw.charAt(i))) {
+        const m = /^([\u4e00-\u9fff々]{1,12})《([^》]+)》/.exec(raw.slice(i));
+        if (m) { out += '<ruby>' + escapeHtml(m[1]) + '<rt>' + escapeHtml(m[2]) + '</rt></ruby>'; i += m[0].length; continue; }
+        const cands = FDICT_BY_FIRST[raw.charAt(i)];
+        if (cands) {
+          let hit = null;
+          for (let k = 0; k < cands.length; k++) {
+            if (raw.substr(i, cands[k][0].length) === cands[k][0]) { hit = cands[k]; break; }
+          }
+          if (hit) { out += rubyTag(hit[0], hit[1]); i += hit[0].length; continue; }
+        }
+      }
+      out += escapeHtml(raw.charAt(i));
+      i++;
+    }
+    return out;
   }
   function rich(str) {
     if (str == null) return '';
@@ -210,7 +255,7 @@
     html += '<section class="hero">' +
       '<div class="hero-date">' + escapeHtml(META.edition || '') + ' ・ 更新 ' + fmtUpdated(META.updatedAt) + '</div>' +
       '<h1 class="hero-title">今日のニュースを、<br><em>3分</em>でやさしく。</h1>' +
-      '<p class="hero-lead">むずかしい言葉はタップで解説。図で見れば、なんとなくわかる。</p>' +
+      '<p class="hero-lead">小学生でも読める言葉で、やさしく解説。むずかしい漢字にはふりがな、言葉はタップで説明。</p>' +
       '<div class="hero-chips"><span class="hero-chip">今日のピック ' + featured.length + '本</span><span class="hero-chip">全' + ARTICLES.length + '本</span><span class="hero-chip">基礎知識 ' + BASICS.length + 'テーマ</span></div>' +
       '</section>';
 
@@ -325,6 +370,9 @@
         return '<li><span class="s-num">' + (i + 1) + '</span><p>' + rich(s) + '</p></li>';
       }).join('') + '</ol></section>';
 
+    if (a.analogy) {
+      html += '<section class="analogy"><div class="analogy-k">たとえると…</div><p>' + rich(a.analogy) + '</p></section>';
+    }
     (a.diagrams || []).forEach(function (d) { html += Diagrams.render(d); });
 
     html += '<section class="block"><h2 class="block-h">なぜ大事なの？</h2><p class="body-p">' + rich(a.why) + '</p></section>';
@@ -394,7 +442,7 @@
     if (q) {
       const words = q.split(/\s+/).filter(Boolean);
       list = list.filter(function (a) {
-        const hay = [plain(a.title), a.oneLine, a.summary.join(' '), a.why, a.life, a.remember, a.category, (a.tags || []).join(' '),
+        const hay = [plain(a.title), a.oneLine, a.summary.join(' '), a.analogy || '', a.why, a.life, a.remember, a.category, (a.tags || []).join(' '),
           (a.terms || []).map(function (t) { return t.term + ' ' + (t.desc || ''); }).join(' ')].join(' ').toLowerCase();
         return words.every(function (w) { return hay.indexOf(w) !== -1; });
       });
@@ -466,8 +514,8 @@
     html += '<div class="basics-grid">' + BASICS.map(function (b, i) {
       return '<a class="bcard" href="#/basics/' + encodeURIComponent(b.id) + '">' +
         '<span class="bcard-num">' + pad2(i + 1) + '</span>' +
-        '<h3>' + escapeHtml(b.title) + '</h3>' +
-        '<p>' + escapeHtml(b.oneLine) + '</p>' +
+        '<h3>' + ruby(b.title) + '</h3>' +
+        '<p>' + ruby(b.oneLine) + '</p>' +
         '<span class="bcard-go">図解でわかる →</span></a>';
     }).join('') + '</div>';
     return html;
@@ -479,9 +527,10 @@
     let html = '<article class="article basics-article">';
     html += '<a class="back" href="#/basics">← 基礎知識にもどる</a>';
     html += '<div class="crumbs"><span class="basics-crumb">社会人の基礎知識</span></div>';
-    html += '<h1 class="art-title">' + escapeHtml(b.title) + '</h1>';
+    html += '<h1 class="art-title">' + ruby(b.title) + '</h1>';
     if (b.kana) html += '<div class="basics-kana">' + escapeHtml(b.kana) + '</div>';
     html += '<section class="oneline"><div class="oneline-k">ひとことで言うと</div><p>' + rich(b.oneLine) + '</p></section>';
+    if (b.analogy) html += '<section class="analogy"><div class="analogy-k">たとえると…</div><p>' + rich(b.analogy) + '</p></section>';
     html += Diagrams.render(b.diagram);
     html += '<section class="block"><h2 class="block-h">やさしく解説</h2>' +
       b.body.map(function (p) { return '<p class="body-p">' + rich(p) + '</p>'; }).join('') + '</section>';
@@ -511,7 +560,7 @@
 
     html += '<section class="block"><h2 class="block-h">今週のつながり</h2>' +
       (WEEKLY.connections || []).map(function (c) {
-        return '<div class="conn-card"><h3>' + escapeHtml(c.title) + '</h3><p>' + escapeHtml(c.text) + '</p><div class="conn-links">' +
+        return '<div class="conn-card"><h3>' + ruby(c.title) + '</h3><p>' + ruby(c.text) + '</p><div class="conn-links">' +
           (c.articleIds || []).map(function (aid) {
             const a = ARTICLE_MAP[aid];
             return a ? '<a class="mini-link" href="#/article/' + encodeURIComponent(aid) + '">' + escapeHtml(shortTitle(a)) + ' →</a>' : '';
@@ -520,7 +569,7 @@
 
     html += '<section class="block"><h2 class="block-h">先週からの流れ</h2><ul class="prev-list">' +
       (WEEKLY.prevWeek || []).map(function (p) {
-        return '<li><a href="#/article/' + encodeURIComponent(p.articleId) + '">' + escapeHtml(p.text) + ' →</a></li>';
+        return '<li><a href="#/article/' + encodeURIComponent(p.articleId) + '">' + ruby(p.text) + ' →</a></li>';
       }).join('') + '</ul></section>';
 
     html += '<section class="block"><h2 class="block-h">今週の記事</h2><div class="list">' + weekArticles.map(articleCard).join('') + '</div></section>';
@@ -752,6 +801,7 @@
     const text = [
       plain(a.title), plain(a.oneLine), '3行まとめ。',
       a.summary.map(plain).join(' '),
+      a.analogy ? ('たとえると。' + plain(a.analogy)) : '',
       'なぜ大事なの。', plain(a.why),
       '私たちの生活にどう影響するの。', plain(a.life),
       'これだけ覚えればOK。', plain(a.remember)

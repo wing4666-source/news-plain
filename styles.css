@@ -1304,3 +1304,42 @@ ruby rt {
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
+
+/* ---------- たとえると（小学生向けの例え話） ---------- */
+.analogy {
+  position: relative;
+  margin: 12px 0;
+  padding: 14px 16px 14px 18px;
+  background: #FFF4D6;
+  border: 1.5px dashed #E2A93B;
+  border-radius: 18px;
+}
+[data-theme="dark"] .analogy { background: #3A2E12; border-color: #B98A2E; }
+.analogy::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 4px;
+  border-radius: 0 3px 3px 0;
+  background: #E2A93B;
+}
+.analogy-k {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  color: #8A5A00;
+  background: #FFE3A3;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 5px;
+}
+[data-theme="dark"] .analogy-k { color: #FFE3A3; background: #5A4517; }
+.analogy p {
+  margin: 0;
+  font-size: .98rem;
+  font-weight: 600;
+  line-height: 1.9;
+}
