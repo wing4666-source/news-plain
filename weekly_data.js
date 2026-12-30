@@ -4,88 +4,88 @@
    branches は6つまで。title は約8文字、sub は約10文字までにすると見やすい。
    ============================================================ */
 window.WEEKLY_FLOW = {
-  weekLabel: '12月24日〜12月30日',
-  updatedAt: '2026-12-30T11:00:00+09:00',
+  weekLabel: '12月25日〜12月31日',
+  updatedAt: '2026-12-31T07:00:00+09:00',
   center: {
-    label: '2026年末の日本',
+    label: '年末から2027年へ',
     sub: '今週のつながり'
   },
   branches: [
     {
+      id: 'w-storm',
+      title: '元日から大雪',
+      sub: '暴風・高波に警戒',
+      color: '#1B6CA8',
+      articleIds: ['newyear-storm', 'year-end-2026-checklist'],
+      detail: '気象庁は、1月1日〜2日は北日本から西日本で大荒れになると発表しました。北日本と東日本の日本海側は警報級の大雪のおそれがあります。東北・上越などの新幹線も、遅れや運休の可能性があります。'
+    },
+    {
+      id: 'w-yen',
+      title: '円162円台',
+      sub: 'FRBは追加利上げへ',
+      color: '#E4572E',
+      articleIds: ['yen-162', 'boj-rate-hike', 'cpi-nov'],
+      detail: '12月30日の東京市場は1ドル=162円台でした。FRBの議事要旨で2027年の追加利上げの可能性が示され、日米の金利差からドルを買う動きが続いています。2026年の円の下落率は3.5%超の見通しです。'
+    },
+    {
+      id: 'w-cuba',
+      title: '米がキューバ攻撃',
+      sub: '国連安保理で非難',
+      color: '#C23B6E',
+      articleIds: ['us-cuba-strike'],
+      detail: 'アメリカが12月28日にキューバを攻撃しました。国連安保理ではロシアや中国などが国際法違反だと批判しました。アメリカ議会では1月5日に、攻撃を制限する決議の採決に向けた調整が進んでいます。'
+    },
+    {
+      id: 'w-jesta',
+      title: '入国前にJESTA',
+      sub: '2028年度に開始へ',
+      color: '#0E8A8A',
+      articleIds: ['jesta-2028'],
+      detail: '外国人が来日前にインターネットで審査を受ける「JESTA」の準備が本格化しました。2028年度中の開始を目指し、2027年度予算案に約339億円を計上しています。'
+    },
+    {
+      id: 'w-ai',
+      title: 'AI半導体に融資',
+      sub: '最大157億ドル',
+      color: '#6B4EAA',
+      articleIds: ['oracle-openai-chips', 'semiconductors'],
+      detail: 'オラクルがブロードコムから最大157億ドルを借り、OpenAI向けのAI半導体「ハラペーニョ」を買うと報じられました。融資の金利は年5.5%で、3社は正式に発表していません。'
+    },
+    {
       id: 'w-budget',
       title: '予算151.7兆円',
       sub: '防衛・社会保障が増',
-      color: '#6B4EAA',
+      color: '#2E8B57',
       articleIds: ['budget-2027', 'tax-reform-2027', 'japan-security'],
       detail: '12月25日に閣議決定。前の年より約29兆円増えて、3年続けて過去最大です。足りない分は国債（借金）でまかないます。防衛費は48.4%増えました。'
-    },
-    {
-      id: 'w-tax',
-      title: '食品の税1%',
-      sub: '2027年4月から',
-      color: '#C23B6E',
-      articleIds: ['food-tax-cut', 'childcare-support-2027'],
-      detail: '12月14日に成立。お酒と外食を除く食品の消費税が、2027年4月から2年間、8%から1%になります。残りの1%は支援金で補います。'
-    },
-    {
-      id: 'w-myna',
-      title: 'マイナ停止中',
-      sub: '復旧は1月の見込み',
-      color: '#2E8B57',
-      articleIds: ['myna-portal', 'cyber-attacks-2026'],
-      detail: '12月19日からマイナポータルが止まっています。12月25日、デジタル庁は最大30万人分の情報が漏れた可能性を発表しました。2026年は楽天証券などでも情報漏れがありました。'
-    },
-    {
-      id: 'w-2027',
-      title: '2027年へ',
-      sub: '年金0.9%増の見込み',
-      color: '#0E8A8A',
-      articleIds: ['changes-2027', 'pension-2027', 'health-insurance', 'year-end-2026-checklist'],
-      detail: '1月に防衛特別所得税が始まり、4月に子ども・子育て支援金が8000億円に増えます。9月に厚生年金の上限が68万円、10月に社会保険の対象が広がります。年金は0.9%増の見込みです。'
-    },
-    {
-      id: 'w-food',
-      title: '値上げ4445品目',
-      sub: '1〜3月の食品',
-      color: '#E4572E',
-      articleIds: ['food-prices', 'japan-energy', 'minimum-wage'],
-      detail: '帝国データバンクの調査では、2027年1〜3月に値上げする食品は4,445品目です。前の年の約3倍で、4月の消費税減税の前に値上げが集まっています。'
-    },
-    {
-      id: 'w-mizuho',
-      title: 'みずほ元日休止',
-      sub: '1/1〜1/3に停止',
-      color: '#1B6CA8',
-      articleIds: ['mizuho-newyear', 'year-end-2026-checklist'],
-      detail: 'みずほ銀行はサイバー攻撃に備えて、ネットバンキングやアプリを止めます。1月1日午前2時から1月3日午前8時までです。期間中はATMを使います。'
     }
   ],
   connections: [
+    {
+      title: '物価・金利・円の「いたちごっこ」',
+      text: '11月の物価は2.6%上がり、日銀は金利を1.5%に上げました。アメリカのFRBも2027年の追加利上げを示唆し、円は1ドル162円台に。金利差が円安を招き、円安が輸入品の値段を押し上げます。',
+      articleIds: ['cpi-nov', 'boj-rate-hike', 'yen-162']
+    },
+    {
+      title: '遠い国の戦争が、家計に届く',
+      text: '2026年2月のイラン攻撃とホルムズ海峡の封鎖で原油が高くなりました。年末にはアメリカがキューバを攻撃し、為替は円安・ドル高に動きました。遠い国の緊張が、ガソリン代や電気代、円の値段につながります。',
+      articleIds: ['iran-hormuz', 'japan-energy', 'us-cuba-strike']
+    },
     {
       title: '国の財布と家計は、2027年4月でつながる',
       text: '食品の消費税が1%に下がるのは2027年4月からです。でもその前に、1〜3月の値上げが4,445品目あります。安くなる前に、高くなるものが先に来るかもしれません。',
       articleIds: ['food-tax-cut', 'food-prices', 'budget-2027']
     },
     {
-      title: '物価・金利・給料の「いたちごっこ」',
-      text: '11月の物価は2.6%上がり、日銀は金利を1.5%に上げました。実質賃金は10月まで10か月連続で増えました。でも物価がまた上がると、減ってしまう心配があります。',
-      articleIds: ['cpi-nov', 'boj-rate-hike', 'wages']
-    },
-    {
       title: '便利になるほど、安全も大切',
       text: 'マイナポータルの情報流出、楽天証券の大規模な漏えい、みずほの元日休止。便利なサービスが増えるほど、サイバー攻撃への備えが暮らしに直結します。',
       articleIds: ['myna-portal', 'cyber-attacks-2026', 'mizuho-newyear']
-    },
-    {
-      title: '遠い国の戦争が、家計に届く',
-      text: '2026年2月のイラン攻撃とホルムズ海峡の封鎖で原油が高くなりました。日本の原油は9割以上が中東からです。ガソリン代や電気代の支援は、家計を助けるために続いています。',
-      articleIds: ['iran-hormuz', 'japan-energy', 'energy-support']
     }
   ],
   prevWeek: [
     { text: '12月25日：来年の予算案が151兆6587億円に決まった', articleId: 'budget-2027' },
-    { text: '12月18日：日銀が金利を1.5%に上げた（2026年3回目）', articleId: 'boj-rate-hike' },
-    { text: '12月18日：11月の物価は2.6%上がった', articleId: 'cpi-nov' },
-    { text: '12月14日：食品の消費税を1%にする法律が成立', articleId: 'food-tax-cut' }
+    { text: '12月28日：アメリカがキューバを攻撃した', articleId: 'us-cuba-strike' },
+    { text: '12月30日：円相場が1ドル162円台になった', articleId: 'yen-162' },
+    { text: '12月31日：元日からの大雪に気象庁が警戒を呼びかけた', articleId: 'newyear-storm' }
   ]
 };

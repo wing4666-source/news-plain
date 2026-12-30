@@ -73,3 +73,15 @@
 9 千葉豪雨 レベル5（8/13、全国初、死者13人）
 10 自転車に青切符（4/1、16歳以上、113種類）
 出典: https://www.yomiuri.co.jp/feature/top10news/20261216-GYT8T00141/
+
+## 2026-12-31（木）の取材メモ
+- 元日以降の大雪・暴風：気象庁「全般気象解説情報（暴風雪・高波・大雪）第4報」12/31 4:51発表。1/1〜2は北日本〜西日本で大荒れ、北日本・東日本の日本海側で警報級の大雪のおそれ。1/1の最大瞬間風速35m（北海道・東北・関東甲信・北陸・東海・近畿・中国・四国・九州南部）、波6m。24時間降雪量（1/1 6時〜1/2 6時）東北・関東甲信・北陸・東海70cm、北海道・近畿50cm。（1/2 6時〜1/3 6時）北陸100cm。3日頃以降も冬型続く。東北・上越・北陸・山形・秋田の新幹線は元日〜2日、強風で遅れ・運休の可能性（NHK 12/31 6:24）。
+  - 出典: https://www.okinawatimes.co.jp/articles/-/1999961 / https://www.jiji.com/jc/article?k=2026123000695&g=soc / https://tenki.jp/forecaster/kubo_tomoko/2026/12/31/41837.html / https://news.web.nhk/newsweb/na/nd-20261231de99578
+- 米がキューバ攻撃：12/28 トランプ大統領が発表。ハバナの造船所などを空爆、米軍機が32発の誘導爆弾（F-35）。キューバのディアスカネル大統領は1人負傷と表明、断交を表明。12/29 国連安保理緊急会合でロシア・中国・フランスなど批判、イギリス「正当化する証拠確認されず」。米拠点の国際法学者100人超が「国連憲章に違反」とする公開書簡。米下院は1/5に攻撃制限決議の採決調整（民主党ミークス氏、トランプ氏は拒否権の見込み）。外務省は渡航延期含め再検討を呼びかけ、在キューバ日本人は約50人・被害報告なし。
+  - 出典: https://www.jiji.com/jc/article?k=2026122800675&g=int / https://www.jiji.com/jc/article?k=2026123000155&g=int / https://www.reuters.com/jp/world/security/WIAEQABMXRJZJAW6OJ4EB7MF4I-2026-12-30/ / https://www.chugoku-np.co.jp/articles/-/947304 / https://news.web.nhk/newsweb/na/nd-20261228de99130
+- 円相場：12/30 東京 1ドル=162円46〜47銭（午後5時、前日比21銭の円高・ドル安）。FRB 12月FOMC（12/8〜9）議事要旨公表、大多数が2027年の追加利上げ必要と認識。12月に4.00〜4.25%へ利上げ済み。2026年の円の下落率3.5%超の見通し、介入警戒水準。1月FOMC利上げ確率85%。
+  - 出典: https://news.web.nhk/newsweb/na/nd-20261230de99523 / https://www.jiji.com/jc/article?k=2026123000683&g=eco / https://www.reuters.com/jp/economy/federal-reserve-board/UHAGJQU6PVJUFIS3EQCJPWM5IY-2026-12-30/ / https://www.reuters.com/jp/opinion/AWA6TD5XCVLPPJUEW2MULBPGWM-2026-12-30/
+- JESTA：政府が本格準備、2028年度中の開始へ。2025年「不法滞在者ゼロプラン」の柱、2026年5月成立の改正入管法に盛り込み。2027年度予算案に約339億円（25年度補正78億円、26年度当初44億円）。対象はビザ免除国からの短期滞在者、2025年は3846万人の約8割。米ESTA（40ドル程度）がモデル、手数料が課題。共同キオスクはVJW登録が必要。
+  - 出典: https://www.jiji.com/jc/article?k=2026122900534&g=pol / https://www.mlit.go.jp/kankocho/seisaku_seido/inbound_balance/immigration-customs.html / https://www.jri.co.jp/page.jsp?id=114751
+- オラクルとAI半導体：ブロードコムから最大157億ドルを借り、ブロードコムとOpenAIが共同設計した「ハラペーニョ」を購入とジ・インフォメーションが12/29報道。オラクルが所有しOpenAIにリース。金利年5.5%固定、2029年3月まで段階的に借り入れ、期間5年、半導体などを担保。ロイターは3社からコメント得られず未確認。
+  - 出典: https://www.reuters.com/jp/business/technology/XQPKMZPCPROYRPJ5EQR4OSFDRQ-2026-12-30/ / https://s.kabutan.jp/news/n202612301074/

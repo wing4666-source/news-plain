@@ -4,7 +4,7 @@
    ・通信できるときは常に新しいものを取りに行き、成功したらキャッシュを更新
    ・データを更新したら CACHE_NAME の版数と index.html の ?v= を上げる
    ============================================================ */
-const CACHE_NAME = 'yasashii-news-v20261230-3';
+const CACHE_NAME = 'yasashii-news-v20261231-1';
 const SHELL = [
   './',
   './index.html',
