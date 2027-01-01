@@ -99,3 +99,16 @@
   - 出典: https://www.nta.go.jp/publication/pamph/gensen/aramashi2027/index.htm / https://www.nta.go.jp/publication/pamph/pdf/0026005-024_02.pdf / https://news.yahoo.co.jp/articles/f6e47aa5474140291fa3b1b3215c5a84f0db17f4 / https://www.nenkin.go.jp/service/jukyu/tetsuduki/rourei/jukyu/fuyo/2027fuyoukami.files/zeigaku.pdf / https://www.47news.jp/15450678.html
 - 見送り: 大納会（12/30 日経平均6万1060円46銭、年間+21.29%）は既存 nikkei-year と重複。露宇の最大規模の捕虜交換3404人（12/31、350人ずつ交換、48時間の一時停戦入り）は次回候補。天皇陛下の新年の感想、キューバ続報も次回候補。
   - 出典: https://www.47news.jp/15458391.html / https://www.sankei.com/article/20270101-PZ7CF3XKFVLANDXHJBA7QDO2YI/ / https://news.tv-asahi.co.jp/news_society/articles/000558717.html
+## 2027-01-02（土）の取材メモ
+- 能登半島地震3年：2024/1/1発生から3年。石川・新潟・富山3県で災害関連死を含め770人死亡（地震756人、2024年9月の奥能登豪雨21人）。2人が行方不明、1万2千人以上が仮設住宅。輪島市で追悼式（石川県主催、遺族181人・岸田文雄元首相・細野豪志防災相出席）、発生時刻の午後4時10分に黙とう。遺族代表の出口弥祐さん（80）「亡くなった方々のご冥福を祈り、能登の復興を願う」。山野之義知事。高市首相はXで「復旧・復興に全力」、近く被災地訪問（新年祝賀の儀で式典欠席）。NHKは人口減少で生活再建が課題と指摘。
+  - 出典: https://news.web.nhk/newsweb/na/nd-20261231de99720 / https://news.web.nhk/newsweb/na/nd-20270101de99947 / https://www.kumanichi.com/articles/2074732 / https://www.tokyo-np.co.jp/article/538517
+- 米、カナダ製自動車の関税35%へ：12/31 トランプ大統領が布告に署名。自動車は25%→35%、主要部品も35%。発動日は未定、米商務省の官報告示から1週間以内。以前示唆の50%より低い。USMCA優遇対象は米国外生産部分の価額のみに関税。日本勢にも悪影響のおそれ。
+  - 出典: https://news.web.nhk/newsweb/na/nd-20270101de00135 / https://www.47news.jp/15458704.html / https://www.theheadline.jp/paper/20270102?edition=morning
+- はがき120円へ：日本郵便が10月にも値上げ方針。はがき85→120円、50g以下の定形郵便物110→140円、2024年10月以来3年ぶり。年賀はがきとレターパックは据え置き。元日の年賀状配達は2億8843万通で前年比20.6%減。
+  - 出典: https://news.web.nhk/newsweb/na/nd-20270101de99989 / https://www.47news.jp/15459375.html / https://www.yomiuri.co.jp/national/20261231-GYT1T00200/ / https://www.post.japanpost.jp/newsrelease/pressrelease/35987707290.html
+- 2027年の政局：高市政権は参院で与党過半数割れの中、野党と合意形成。秋の自民党総裁選が焦点で、高市首相は無投票再選を狙う。対立候補が出るかが最大の焦点、林芳正前総務相が「ポスト高市」の有力候補だが態度未表明、立候補表明者は現時点でなし。4月に統一地方選（4/11・25投票）と参院福井補欠選、1/21通常国会召集・会期6/19まで150日間（27年度予算案が焦点）。
+  - 出典: https://news.web.nhk/newsweb/na/nd-20270101de00048 / https://www.tokyo-np.co.jp/article/538438 / https://www.tokyo-np.co.jp/article/538474 / https://www.nikkei.com/article/DGXZQOUA253AP0V21C26A2000000/
+- 米NY・イリノイでAI安全新法（1/1施行）：NYはRAISE法。フロンティアAI開発企業に重大事故の72時間以内報告、新モデル公開時の透明性報告。年商5億ドル超の大手は安全枠組みの作成・公開、四半期ごとのリスク評価、DIGITへの登録など。違反の罰金は初回最大100万ドル、再犯300万ドル。Google、Meta、OpenAI、Anthropic、Microsoft、SpaceXが登録済み。イリノイはSB315（2026/7/6署名）でリスクの特定・開示・軽減、内部告発者保護、2028/1/1から第三者監査（全米初）。
+  - 出典: https://www.reuters.com/legal/litigation/new-yorks-ai-safety-law-takes-effect-requiring-developers-report-critical-2027-01-01/ / https://www.jetro.go.jp/biznews/2026/07/b3830e758a8dee30.html / https://www.theheadline.jp/paper/20270102?edition=morning / https://www.governor.ny.gov/news/ai-safety-governor-hochul-announces-next-steps-regulate-major-ai-developers-and-protect-new
+- 見送り：露宇の年末年始48時間停戦終了（1/2朝、双方が違反主張）、英がイラン駐在職員を一時退避、韓国の2026年輸出額初の1兆ドル超え（半導体+208%）、荘内・北都銀行合併「フィデア銀行」発足、EUのロシア産LNG全面禁輸、大雪の交通影響、NY株年間+6.1%、渋谷で貴金属店強盗。
+  - 出典: https://news.web.nhk/newsweb/na/nd-20270102de00205 / https://news.web.nhk/newsweb/na/nd-20270102de00222 / https://jp.yna.co.kr/view/AJP20270101000500882 / https://www.bk.fidea.co.jp/merger/ / https://news.web.nhk/newsweb/na/nd-20270101de99853
